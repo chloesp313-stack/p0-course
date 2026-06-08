@@ -1,0 +1,742 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>P0段课程 — 花笙青少英语</title>
+<meta name="description" content="花笙青少英语P0段课程：阅读小达人课程 + Power Up Starter，5-8岁，系统培养自主阅读与综合英语能力。">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --teal:#0d9488;
+  --teal-dark:#0f766e;
+  --teal-deep:#065f56;
+  --teal-light:#ccfbf1;
+  --teal-glow:#5eead4;
+  --blue:#2563eb;
+  --blue-dark:#1d4ed8;
+  --blue-deep:#1e3a8a;
+  --blue-light:#dbeafe;
+  --blue-glow:#60a5fa;
+  --ink:#0f172a;
+  --slate:#475569;
+  --muted:#94a3b8;
+  --cream:#fafdfb;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'DM Sans',-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  color:var(--ink);background:#fff;line-height:1.6;-webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+
+/* ── HERO ── */
+.hero{
+  position:relative;min-height:100vh;display:flex;flex-direction:column;
+  justify-content:center;align-items:center;text-align:center;
+  background:linear-gradient(165deg,#042f2e 0%,#0f766e 30%,#1d4ed8 70%,#2563eb 100%);
+  color:#fff;padding:80px 24px 60px;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 600px 400px at 20% 30%,rgba(94,234,212,.15),transparent),
+    radial-gradient(ellipse 500px 500px at 80% 70%,rgba(96,165,250,.12),transparent);
+  pointer-events:none;
+}
+.hero::after{
+  content:'';position:absolute;bottom:-2px;left:0;right:0;height:80px;
+  background:linear-gradient(to top,#fff,transparent);pointer-events:none;
+}
+.hero-logo{
+  width:56px;height:56px;border-radius:16px;background:rgba(255,255,255,.12);
+  backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.15);
+  display:flex;align-items:center;justify-content:center;margin-bottom:28px;
+}
+.hero-logo img{height:36px;width:auto}
+.hero h1{
+  font-family:'Playfair Display',serif;font-size:clamp(32px,7vw,52px);
+  font-weight:900;letter-spacing:-1px;line-height:1.15;margin-bottom:12px;
+  position:relative;z-index:1;
+}
+.hero h1 .accent{
+  background:linear-gradient(135deg,var(--teal-glow),var(--blue-glow));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.hero .tagline{
+  font-size:clamp(15px,3.5vw,19px);opacity:.85;max-width:440px;
+  margin:0 auto 16px;line-height:1.7;position:relative;z-index:1;font-weight:500;
+}
+.hero .age-range{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,.1);backdrop-filter:blur(6px);
+  border:1px solid rgba(255,255,255,.15);border-radius:999px;
+  padding:8px 20px;font-size:14px;font-weight:700;
+  margin-bottom:36px;position:relative;z-index:1;letter-spacing:.5px;
+}
+.hero-stats{
+  display:flex;gap:20px;position:relative;z-index:1;flex-wrap:wrap;justify-content:center;
+}
+.hero-stat{
+  background:rgba(255,255,255,.1);backdrop-filter:blur(6px);
+  border:1px solid rgba(255,255,255,.12);border-radius:14px;
+  padding:16px 20px;min-width:100px;text-align:center;
+}
+.hero-stat .num{font-size:28px;font-weight:800;color:var(--teal-glow)}
+.hero-stat .label{font-size:11px;opacity:.65;margin-top:2px;font-weight:600;letter-spacing:.3px}
+
+/* ── SECTION BASE ── */
+section{padding:72px 24px}
+.section-inner{max-width:640px;margin:0 auto}
+.sec-tag{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;
+  padding:5px 14px;border-radius:999px;margin-bottom:16px;
+}
+.sec-tag.teal{background:var(--teal-light);color:var(--teal-dark)}
+.sec-tag.teal::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--teal)}
+.sec-tag.blue{background:var(--blue-light);color:var(--blue-dark)}
+.sec-tag.blue::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--blue)}
+.sec-tag{background:var(--teal-light);color:var(--teal-dark)}
+.sec-tag::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--teal)}
+.sec-title{
+  font-family:'Playfair Display',serif;font-size:clamp(26px,5.5vw,38px);
+  font-weight:900;letter-spacing:-.5px;line-height:1.2;margin-bottom:12px;
+}
+.sec-desc{font-size:15px;color:var(--slate);line-height:1.8;margin-bottom:32px}
+
+/* ── PATH SECTION ── */
+.path-section{background:var(--cream)}
+.path-flow{
+  display:flex;align-items:center;justify-content:center;gap:0;
+  flex-wrap:wrap;margin-bottom:28px;
+}
+.path-node{
+  background:#fff;border-radius:16px;padding:20px 16px;text-align:center;
+  flex:1;min-width:140px;border:2px solid transparent;transition:.25s;
+}
+.path-node.teal-node{border-color:var(--teal-light)}
+.path-node.blue-node{border-color:var(--blue-light)}
+.path-node:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,.06)}
+.path-node .path-icon{font-size:28px;margin-bottom:8px}
+.path-node .path-label{font-size:14px;font-weight:800;margin-bottom:4px}
+.path-node.teal-node .path-label{color:var(--teal-dark)}
+.path-node.blue-node .path-label{color:var(--blue-dark)}
+.path-node .path-sub{font-size:11px;color:var(--muted);line-height:1.5}
+.path-arrow{
+  font-size:24px;color:var(--muted);flex-shrink:0;padding:0 4px;
+}
+.path-note{
+  background:#fff;border:1px solid #e2e8f0;border-radius:12px;
+  padding:16px 20px;font-size:13px;color:var(--slate);line-height:1.7;
+  position:relative;padding-left:48px;
+}
+.path-note::before{
+  content:'🔗';position:absolute;left:16px;top:14px;font-size:18px;
+}
+
+/* ── COURSE SECTION (shared) ── */
+.course-section{position:relative}
+.course-section.teal-course{background:#fff}
+.course-section.blue-course{background:var(--cream)}
+.course-header{margin-bottom:28px}
+.course-header .age-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:4px 12px;border-radius:999px;font-size:12px;font-weight:700;
+  margin-bottom:12px;
+}
+.course-section.teal-course .age-badge{background:var(--teal-light);color:var(--teal-dark)}
+.course-section.blue-course .age-badge{background:var(--blue-light);color:var(--blue-dark)}
+.course-header h2{
+  font-family:'Playfair Display',serif;font-size:clamp(24px,5vw,34px);
+  font-weight:900;letter-spacing:-.5px;line-height:1.2;margin-bottom:8px;
+}
+.course-header .course-subtitle{
+  font-size:14px;color:var(--slate);line-height:1.7;
+}
+.course-image{
+  border-radius:16px;overflow:hidden;margin-bottom:24px;
+  box-shadow:0 8px 32px rgba(0,0,0,.1);
+}
+.course-image img{width:100%;display:block;object-fit:cover;max-height:320px}
+
+/* ── BRIDGE CONCEPT ── */
+.bridge-box{
+  border-radius:14px;padding:20px 20px 20px 52px;
+  position:relative;margin-bottom:28px;line-height:1.7;
+}
+.course-section.teal-course .bridge-box{background:var(--teal-light);border:1px solid rgba(13,148,136,.15)}
+.course-section.blue-course .bridge-box{background:var(--blue-light);border:1px solid rgba(37,99,235,.15)}
+.bridge-box::before{
+  content:'💡';position:absolute;left:18px;top:18px;font-size:18px;
+}
+.bridge-box .bridge-title{font-size:14px;font-weight:800;margin-bottom:6px}
+.course-section.teal-course .bridge-box .bridge-title{color:var(--teal-dark)}
+.course-section.blue-course .bridge-box .bridge-title{color:var(--blue-dark)}
+.bridge-box p{font-size:13px;color:var(--slate)}
+
+/* ── FEATURES ── */
+.feature-list{display:flex;flex-direction:column;gap:14px}
+.feature-item{
+  display:flex;align-items:flex-start;gap:16px;
+  background:#fff;border:1px solid #e2e8f0;border-radius:14px;
+  padding:18px;transition:.2s;
+}
+.feature-item:hover{box-shadow:0 4px 16px rgba(0,0,0,.04);transform:translateY(-1px)}
+.course-section.blue-course .feature-item{background:#fff}
+.feature-icon{
+  width:44px;height:44px;border-radius:12px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:20px;
+}
+.course-section.teal-course .feature-icon{background:var(--teal-light)}
+.course-section.blue-course .feature-icon{background:var(--blue-light)}
+.feature-content h4{font-size:14px;font-weight:800;margin-bottom:4px}
+.feature-content p{font-size:12px;color:var(--slate);line-height:1.6}
+
+/* ── TEACHING HIGHLIGHT ── */
+.teaching-highlight{
+  border-radius:14px;padding:24px;margin-top:28px;text-align:center;
+  position:relative;overflow:hidden;
+}
+.course-section.teal-course .teaching-highlight{background:linear-gradient(135deg,var(--teal-light),#f0fdfa)}
+.course-section.blue-course .teaching-highlight{background:linear-gradient(135deg,var(--blue-light),#eff6ff)}
+.teaching-highlight::before{
+  content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);
+  width:60px;height:4px;border-radius:2px;
+}
+.course-section.teal-course .teaching-highlight::before{background:linear-gradient(90deg,var(--teal),var(--teal-glow))}
+.course-section.blue-course .teaching-highlight::before{background:linear-gradient(90deg,var(--blue),var(--blue-glow))}
+.teaching-highlight .th-label{font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;margin-bottom:10px}
+.course-section.teal-course .th-label{color:var(--teal-dark)}
+.course-section.blue-course .th-label{color:var(--blue-dark)}
+.teaching-highlight p{font-size:14px;line-height:1.8;color:var(--slate)}
+
+/* ── STUDENT CASE ── */
+.case-card{
+  background:#fff;border:1px solid #e2e8f0;border-radius:16px;
+  padding:24px;margin-top:24px;position:relative;overflow:hidden;
+}
+.case-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:4px;
+}
+.course-section.teal-course .case-card::before{background:linear-gradient(90deg,var(--teal),var(--teal-glow))}
+.course-section.blue-course .case-card::before{background:linear-gradient(90deg,var(--blue),var(--blue-glow))}
+.case-header{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.case-avatar{
+  width:48px;height:48px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;font-weight:800;color:#fff;
+}
+.course-section.teal-course .case-avatar{background:linear-gradient(135deg,var(--teal),var(--teal-glow))}
+.course-section.blue-course .case-avatar{background:linear-gradient(135deg,var(--blue),var(--blue-glow))}
+.case-header .case-name{font-size:16px;font-weight:800}
+.case-header .case-baseline{font-size:12px;color:var(--muted)}
+.case-stats{
+  display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px;
+}
+.case-stat{
+  flex:1;min-width:100px;text-align:center;padding:12px 8px;border-radius:10px;
+}
+.course-section.teal-course .case-stat{background:var(--teal-light)}
+.course-section.blue-course .case-stat{background:var(--blue-light)}
+.case-stat .cs-num{font-size:20px;font-weight:900}
+.course-section.teal-course .case-stat .cs-num{color:var(--teal-dark)}
+.course-section.blue-course .case-stat .cs-num{color:var(--blue-dark)}
+.case-stat .cs-label{font-size:10px;color:var(--muted);margin-top:2px;font-weight:600}
+.case-quote{
+  background:var(--cream);border-radius:12px;padding:16px 18px;
+  font-size:13px;color:var(--slate);line-height:1.8;
+  position:relative;padding-left:36px;
+}
+.case-quote::before{
+  content:'"';position:absolute;left:12px;top:10px;font-size:24px;
+  font-family:'Playfair Display',serif;font-weight:900;
+}
+.course-section.teal-course .case-quote::before{color:var(--teal)}
+.course-section.blue-course .case-quote::before{color:var(--blue)}
+.case-quote .quote-source{font-size:11px;color:var(--muted);margin-top:8px;font-weight:600}
+
+/* ── VIDEO ── */
+.video-section{background:#fff}
+.video-section.blue-video{background:var(--cream)}
+.video-wrapper{
+  position:relative;border-radius:16px;overflow:hidden;
+  box-shadow:0 8px 32px rgba(0,0,0,.12);background:#000;
+}
+.video-wrapper video{width:100%;display:block}
+.video-overlay{
+  position:absolute;inset:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  background:rgba(0,0,0,.25);transition:.3s;cursor:pointer;
+}
+.video-overlay.hidden{opacity:0;pointer-events:none}
+.video-play{
+  width:64px;height:64px;border-radius:50%;
+  background:rgba(255,255,255,.2);backdrop-filter:blur(8px);
+  border:2px solid rgba(255,255,255,.3);
+  display:flex;align-items:center;justify-content:center;
+  font-size:24px;color:#fff;transition:.2s;
+}
+.video-wrapper:hover .video-play{transform:scale(1.08);background:rgba(255,255,255,.28)}
+.video-label{font-size:12px;color:rgba(255,255,255,.8);margin-top:12px;font-weight:600;letter-spacing:.5px}
+.video-controls{
+  display:flex;justify-content:center;gap:12px;margin-top:16px;
+}
+.v-btn{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:10px 24px;border-radius:999px;font-size:13px;font-weight:700;
+  border:none;cursor:pointer;transition:.2s;
+}
+.v-btn-play.teal{background:var(--teal);color:#fff}
+.v-btn-play.teal:hover{background:var(--teal-dark)}
+.v-btn-play.blue{background:var(--blue);color:#fff}
+.v-btn-play.blue:hover{background:var(--blue-dark)}
+.v-btn-stop{background:#f1f5f9;color:var(--slate);border:1px solid #e2e8f0}
+.v-btn-stop:hover{background:#e2e8f0}
+
+/* ── EXPECTED ── */
+.expected-section{
+  background:linear-gradient(165deg,#042f2e 0%,#0f766e 50%,#0d9488 100%);
+  color:#fff;
+}
+.expected-section .sec-tag{background:rgba(255,255,255,.12);color:var(--teal-glow)}
+.expected-section .sec-tag::before{background:var(--teal-glow)}
+.expected-section .sec-title{color:#fff}
+.expected-section .sec-desc{color:rgba(255,255,255,.75)}
+.expected-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.expected-card{
+  background:rgba(255,255,255,.08);backdrop-filter:blur(6px);
+  border:1px solid rgba(255,255,255,.1);border-radius:14px;
+  padding:20px 16px;text-align:center;transition:.2s;
+}
+.expected-card:hover{background:rgba(255,255,255,.12);transform:translateY(-2px)}
+.expected-card .ec-num{font-size:28px;font-weight:900;color:var(--teal-glow)}
+.expected-card .ec-label{font-size:12px;color:rgba(255,255,255,.75);margin-top:4px;font-weight:500}
+
+/* ── PHILOSOPHY ── */
+.philosophy-section{background:#fff}
+.philosophy-box{
+  background:var(--cream);border:1px solid #e2e8f0;border-radius:16px;
+  padding:28px 24px;text-align:center;position:relative;overflow:hidden;
+}
+.philosophy-box::before{
+  content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);
+  width:60px;height:4px;border-radius:2px;
+  background:linear-gradient(90deg,var(--teal),var(--blue));
+}
+.philosophy-box .ph-quote{
+  font-family:'Playfair Display',serif;font-size:20px;font-weight:700;
+  line-height:1.5;color:var(--teal-deep);margin-bottom:12px;
+}
+.philosophy-box .ph-sub{font-size:13px;color:var(--slate);line-height:1.7}
+
+/* ── CTA ── */
+.cta-section{
+  background:linear-gradient(165deg,#042f2e 0%,#0f766e 50%,#14b8a6 100%);
+  color:#fff;text-align:center;padding:80px 24px 60px;position:relative;
+}
+.cta-section::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 400px 300px at 50% 30%,rgba(94,234,212,.1),transparent);
+  pointer-events:none;
+}
+.cta-section h2{
+  font-family:'Playfair Display',serif;font-size:clamp(26px,5.5vw,36px);
+  font-weight:900;margin-bottom:12px;position:relative;z-index:1;
+}
+.cta-section .cta-sub{font-size:15px;opacity:.8;margin-bottom:36px;position:relative;z-index:1}
+.cta-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:16px 40px;background:#fff;color:var(--teal-dark);
+  font-weight:800;font-size:16px;border-radius:999px;text-decoration:none;
+  transition:.25s;position:relative;z-index:1;
+  box-shadow:0 4px 20px rgba(0,0,0,.15);
+}
+.cta-btn:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(0,0,0,.2)}
+.cta-qr{
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  margin-top:28px;position:relative;z-index:1;
+}
+.cta-qr img{
+  width:110px;height:110px;border-radius:14px;
+  border:3px solid rgba(255,255,255,.2);
+}
+.cta-qr span{font-size:12px;opacity:.6}
+.cta-address{
+  font-size:12px;opacity:.5;margin-top:20px;position:relative;z-index:1;
+  line-height:1.6;
+}
+
+/* ── FOOTER ── */
+footer{
+  text-align:center;padding:28px 24px;
+  color:var(--muted);font-size:11px;background:#fff;
+  border-top:1px solid #f1f5f9;
+}
+
+/* ── ANIMATIONS ── */
+.fade-in{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.fade-in.visible{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="hero-logo">
+    <img src="./logo-blue.png" alt="花笙青少英语">
+  </div>
+  <h1>P0段课程<br><span class="accent">阅读打基础，备考赢未来</span></h1>
+  <p class="tagline">花笙青少英语P0段，覆盖5-8岁两大核心课程<br>从高频词认读到剑桥体系，系统构建英语能力</p>
+  <div class="age-range">5-8岁 · 阅读小达人 + Power Up Starter</div>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="num">5-8</div><div class="label">适合年龄</div></div>
+    <div class="hero-stat"><div class="num">220</div><div class="label">高频词掌握</div></div>
+    <div class="hero-stat"><div class="num">YLE</div><div class="label">考试衔接</div></div>
+    <div class="hero-stat"><div class="num">8人</div><div class="label">精品小班</div></div>
+  </div>
+</section>
+
+<!-- ═══ 学习路径说明 ═══ -->
+<section class="path-section">
+  <div class="section-inner fade-in">
+    <div class="sec-tag">学习路径</div>
+    <h2 class="sec-title">P0段学习路径</h2>
+    <p class="sec-desc">两大课程环环相扣，从认读基础到综合能力，为YLE考试铺就清晰路径。</p>
+    <div class="path-flow">
+      <div class="path-node teal-node">
+        <div class="path-icon">📖</div>
+        <div class="path-label">阅读小达人</div>
+        <div class="path-sub">高频词认读<br>音素意识启蒙<br>自主阅读基础</div>
+      </div>
+      <div class="path-arrow">→</div>
+      <div class="path-node blue-node">
+        <div class="path-icon">📘</div>
+        <div class="path-label">Power Up Starter</div>
+        <div class="path-sub">综合能力培养<br>CLIL跨学科<br>YLE考试衔接</div>
+      </div>
+      <div class="path-arrow">→</div>
+      <div class="path-node" style="border-color:#f1f5f9">
+        <div class="path-icon">🏆</div>
+        <div class="path-label">YLE考试</div>
+        <div class="path-sub">Starters / Movers<br>剑桥官方认证</div>
+      </div>
+    </div>
+    <div class="path-note">
+      阅读小达人课程为Power Up体系课打下认读基础。高频词(sight words)是阅读的核心——掌握220个高频词后，孩子能独立认读80%以上的英文文本。认读能力过关后，Power Up的听说读写训练才能真正高效推进。
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 阅读小达人 课程 ═══ -->
+<section class="course-section teal-course">
+  <div class="section-inner fade-in">
+    <div class="course-header">
+      <div class="age-badge">📖 5-7岁</div>
+      <h2>P0段 · 阅读小达人课程</h2>
+      <p class="course-subtitle">花笙高频词自研教材 + 大猫分级绘本<br>从听故事到读故事到讲故事，系统培养自主阅读能力</p>
+    </div>
+    <div class="course-image">
+      <img src="./阅读小达人.jpg" alt="阅读小达人课程">
+    </div>
+    <div class="bridge-box">
+      <div class="bridge-title">为什么先学阅读小达人？</div>
+      <p>高频词(sight words)是阅读的基础——掌握220个高频词后，孩子能独立认读80%以上的英文文本。阅读小达人课程正是为Power Up体系课打下认读基础，让孩子在进入综合课程时已经具备独立阅读能力。</p>
+    </div>
+    <div class="sec-tag teal" style="margin-top:28px">课程特色</div>
+    <div class="feature-list">
+      <div class="feature-item">
+        <div class="feature-icon">📚</div>
+        <div class="feature-content">
+          <h4>花笙自研高频词教材</h4>
+          <p>系统掌握220个高频词，按难度分级递进，配合科学的记忆巩固方法，让每个孩子扎实掌握阅读基石。</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">🐱</div>
+        <div class="feature-content">
+          <h4>大猫分级绘本阅读</h4>
+          <p>用权威分级读物构建阅读能力。从图片理解到文字认读，逐步过渡到独立阅读，让阅读成为一种习惯。</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">🔤</div>
+        <div class="feature-content">
+          <h4>自然拼读Phonics启蒙</h4>
+          <p>见词能读、听音能写。自然拼读规则与高频词学习双管齐下，让孩子逐步具备独立解码单词的能力。</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">👂</div>
+        <div class="feature-content">
+          <h4>音素意识与指读能力</h4>
+          <p>系统训练音素意识，培养逐字指读习惯。从"听故事"到"读故事"到"讲故事"，阅读能力螺旋上升。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 教学理念高亮 -->
+    <div class="teaching-highlight">
+      <div class="th-label">花笙教学方法</div>
+      <p>很多孩子暂时学不好，不是不聪明，只是节奏不对、压力太大。花笙的做法是：<strong>拆分任务、正向引导、每天20分钟坚持积累。</strong></p>
+    </div>
+
+    <!-- 学员案例 -->
+    <div class="case-card">
+      <div class="case-header">
+        <div class="case-avatar">叶</div>
+        <div>
+          <div class="case-name">叶同学</div>
+          <div class="case-baseline">基础薄弱 → 独立流利背诵短文</div>
+        </div>
+      </div>
+      <div class="case-stats">
+        <div class="case-stat">
+          <div class="cs-num">熟练</div>
+          <div class="cs-label">单词认读</div>
+        </div>
+        <div class="case-stat">
+          <div class="cs-num">流利</div>
+          <div class="cs-label">短文背诵</div>
+        </div>
+        <div class="case-stat">
+          <div class="cs-num">20min</div>
+          <div class="cs-label">每日复习</div>
+        </div>
+      </div>
+      <div class="case-quote">
+        刚来时孩子认单词很费劲，一打卡就抗拒。老师把任务拆成每天20分钟，配合奖励机制，现在每篇短文都能流利背诵了。
+        <div class="quote-source">—— 叶同学家长</div>
+      </div>
+    </div>
+
+    <!-- 课堂视频 -->
+    <div style="margin-top:28px">
+      <div class="sec-tag teal">课堂实录</div>
+      <h3 style="font-size:18px;font-weight:800;margin-bottom:16px">阅读小达人课堂</h3>
+      <div class="video-wrapper">
+        <video id="reading-video" src="./阅读小达人课堂.mp4" playsinline></video>
+        <div id="reading-overlay" class="video-overlay" onclick="playVideo('reading')">
+          <div class="video-play">▶</div>
+          <div class="video-label">点击播放</div>
+        </div>
+      </div>
+      <div class="video-controls">
+        <button class="v-btn v-btn-play teal" id="reading-play-btn" onclick="playVideo('reading')">▶ 播放</button>
+        <button class="v-btn v-btn-stop" id="reading-stop-btn" onclick="stopVideo('reading')" style="display:none">■ 停止</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ Power Up Starter 课程 ═══ -->
+<section class="course-section blue-course">
+  <div class="section-inner fade-in">
+    <div class="course-header">
+      <div class="age-badge">📘 6-8岁</div>
+      <h2>P0段 · Power Up Starter</h2>
+      <p class="course-subtitle">剑桥大学出版社 · Power Up Starter<br>学考一体，首个纳入"剑桥终生胜任力框架"的英语课程</p>
+    </div>
+    <div class="course-image">
+      <img src="./Power Up Starter.jpeg" alt="Power Up Starter课程">
+    </div>
+    <div class="bridge-box">
+      <div class="bridge-title">剑桥体系课程进阶路径</div>
+      <p>PU Starter → PU1 → PU2 → PU3 → PU4，每级无缝衔接YLE及KET/PET考试。花笙额外叠加Story Fun绘本阅读线，让语法学习有故事驱动，学得更深入、更有趣。</p>
+    </div>
+    <div class="sec-tag blue" style="margin-top:28px">课程特色</div>
+    <div class="feature-list">
+      <div class="feature-item">
+        <div class="feature-icon">🏛️</div>
+        <div class="feature-content">
+          <h4>剑桥官方教材，考试无缝衔接</h4>
+          <p>剑桥大学出版社与考评部联合研发，学考一体。通过动画、游戏、任务激发兴趣，完美衔接YLE考试。</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">🔬</div>
+        <div class="feature-content">
+          <h4>CLIL跨学科教学</h4>
+          <p>科学、艺术、数学等学科词汇融入英语学习。不是单纯学语言，而是用语言学知识，培养学科思维。</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">👩‍🏫</div>
+        <div class="feature-content">
+          <h4>中教+外教双师课堂</h4>
+          <p>外教培养纯正语音与听说能力，中教保障语法理解与学习落实。双师配合，学习效果最大化。</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">📕</div>
+        <div class="feature-content">
+          <h4>Story Fun绘本阅读线 + 配套练习册</h4>
+          <p>花笙额外叠加剑桥官方Story Fun阅读线，用故事驱动语法和词汇学习，让标准PU课程更丰富深入。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 教学理念高亮 -->
+    <div class="teaching-highlight">
+      <div class="th-label">花笙教学方法</div>
+      <p>PU Starter + Story Fun教研线——在标准PU课程基础上，加入剑桥官方Story Fun阅读线，用故事驱动语法和词汇学习。让孩子在真实语境中理解和运用语言。</p>
+    </div>
+
+    <!-- 学员案例 -->
+    <div class="case-card">
+      <div class="case-header">
+        <div class="case-avatar">宇</div>
+        <div>
+          <div class="case-name">小宇</div>
+          <div class="case-baseline">入学零基础</div>
+        </div>
+      </div>
+      <div class="case-stats">
+        <div class="case-stat">
+          <div class="cs-num">200+</div>
+          <div class="cs-label">听力词汇</div>
+        </div>
+        <div class="case-stat">
+          <div class="cs-num">80+</div>
+          <div class="cs-label">认读词汇</div>
+        </div>
+        <div class="case-stat">
+          <div class="cs-num">3个</div>
+          <div class="cs-label">字母发音规则</div>
+        </div>
+      </div>
+      <div class="case-quote">
+        小宇以前看到英语就躲，现在回家会主动翻开绘本，指着字母说'sounds'。
+        <div class="quote-source">—— 小宇家长</div>
+      </div>
+    </div>
+
+    <!-- 课堂视频 -->
+    <div style="margin-top:28px">
+      <div class="sec-tag blue">课堂实录</div>
+      <h3 style="font-size:18px;font-weight:800;margin-bottom:16px">PU0课堂练习</h3>
+      <div class="video-wrapper">
+        <video id="pu-video" src="./PU0课堂练习.mp4" playsinline></video>
+        <div id="pu-overlay" class="video-overlay" onclick="playVideo('pu')">
+          <div class="video-play">▶</div>
+          <div class="video-label">点击播放</div>
+        </div>
+      </div>
+      <div class="video-controls">
+        <button class="v-btn v-btn-play blue" id="pu-play-btn" onclick="playVideo('pu')">▶ 播放</button>
+        <button class="v-btn v-btn-stop" id="pu-stop-btn" onclick="stopVideo('pu')" style="display:none">■ 停止</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 花笙教学方法 ═══ -->
+<section class="philosophy-section">
+  <div class="section-inner fade-in">
+    <div class="sec-tag">花笙教学方法</div>
+    <h2 class="sec-title">为什么花笙的孩子学得又快又稳？</h2>
+    <p class="sec-desc">不是填鸭式教学，而是用对的方法、对的节奏、对的教材，让孩子真正爱上英语。</p>
+    <div class="philosophy-box">
+      <div class="ph-quote">"拆分任务、正向引导、<br>每天20分钟坚持积累。"</div>
+      <div class="ph-sub">很多孩子暂时学不好，不是不聪明，只是节奏不对、压力太大。花笙的做法是把大目标拆成小任务，用正向引导代替批评施压，每天20分钟科学积累，让每个孩子都能按自己的节奏稳步前进。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 学习成果 ═══ -->
+<section class="expected-section">
+  <div class="section-inner fade-in">
+    <div class="sec-tag">学习成果</div>
+    <h2 class="sec-title">P0段毕业后</h2>
+    <p class="sec-desc">持续、系统的学习，孩子的进步看得见。</p>
+    <div class="expected-grid">
+      <div class="expected-card">
+        <div class="ec-num">220</div>
+        <div class="ec-label">高频词掌握</div>
+      </div>
+      <div class="expected-card">
+        <div class="ec-num">80%</div>
+        <div class="ec-label">文本独立认读</div>
+      </div>
+      <div class="expected-card">
+        <div class="ec-num">200+</div>
+        <div class="ec-label">听力词汇量</div>
+      </div>
+      <div class="expected-card">
+        <div class="ec-num">YLE</div>
+        <div class="ec-label">考试能力衔接</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CTA ═══ -->
+<section class="cta-section">
+  <h2>让孩子的英语学习<br>走对每一步</h2>
+  <p class="cta-sub">预约免费测评，了解孩子适合哪个课程</p>
+  <a href="#cta-qr" class="cta-btn">立即预约试听</a>
+  <div class="cta-qr" id="cta-qr">
+    <img src="./花笙青少二维码.jpg" alt="扫码咨询">
+    <span>扫码咨询课程详情</span>
+  </div>
+  <p class="cta-address">📍 广州黄埔区万科城市之光A区正门商铺二楼<br>（地铁5号线文冲A出口100m）</p>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  花笙青少英语 · 让每个孩子掌握英文<br>
+  © 2026 花笙教育 All Rights Reserved
+</footer>
+
+<script>
+/* ── Video controls ── */
+function playVideo(type) {
+  var video = document.getElementById(type + '-video');
+  var overlay = document.getElementById(type + '-overlay');
+  var playBtn = document.getElementById(type + '-play-btn');
+  var stopBtn = document.getElementById(type + '-stop-btn');
+  video.play();
+  overlay.classList.add('hidden');
+  playBtn.style.display = 'none';
+  stopBtn.style.display = 'inline-flex';
+}
+
+function stopVideo(type) {
+  var video = document.getElementById(type + '-video');
+  var overlay = document.getElementById(type + '-overlay');
+  var playBtn = document.getElementById(type + '-play-btn');
+  var stopBtn = document.getElementById(type + '-stop-btn');
+  video.pause();
+  video.currentTime = 0;
+  overlay.classList.remove('hidden');
+  stopBtn.style.display = 'none';
+  playBtn.style.display = 'inline-flex';
+}
+
+document.querySelectorAll('video').forEach(function(v) {
+  v.addEventListener('ended', function() {
+    var type = v.id.replace('-video', '');
+    var overlay = document.getElementById(type + '-overlay');
+    var playBtn = document.getElementById(type + '-play-btn');
+    var stopBtn = document.getElementById(type + '-stop-btn');
+    overlay.classList.remove('hidden');
+    stopBtn.style.display = 'none';
+    playBtn.style.display = 'inline-flex';
+  });
+});
+
+/* ── Scroll reveal ── */
+var faders = document.querySelectorAll('.fade-in');
+var observer = new IntersectionObserver(function(entries) {
+  entries.forEach(function(e) {
+    if (e.isIntersecting) { e.target.classList.add('visible'); }
+  });
+}, { threshold: 0.15 });
+faders.forEach(function(f) { observer.observe(f); });
+</script>
+
+</body>
+</html>
